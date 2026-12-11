@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Sparkles, Gamepad2, BookOpen } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, ArrowRight, Sparkles, Gamepad2, BookOpen, X } from 'lucide-react';
 import { ALPHABET_LETTERS } from '../data/alphabet';
 import { AlphabetLetter, RobotMood } from '../types';
 
@@ -14,34 +14,34 @@ export const AlphabetPage: React.FC<AlphabetPageProps> = ({
   onRecordAnswer,
 }) => {
   const [mode, setMode] = useState<'learn' | 'quiz'>('learn');
-  const [selectedIdx, setSelectedIdx] = useState(0);
+  const [modalIdx, setModalIdx] = useState<number | null>(null);
 
-  const current = ALPHABET_LETTERS[selectedIdx];
+  const selectedLetter = modalIdx !== null ? ALPHABET_LETTERS[modalIdx] : null;
 
-  const handleSelectLetter = (idx: number) => {
-    setSelectedIdx(idx);
+  const handleOpenLetter = (idx: number) => {
+    setModalIdx(idx);
     const letter = ALPHABET_LETTERS[idx];
     onRobotSay(`${letter.pronunciation}. ${letter.word}!`, 'happy');
   };
 
   return (
-    <div className="space-y-5 pb-6">
-      {/* Simple Top Bar: Title + Mode Switch */}
+    <div className="space-y-4 pb-6">
+      {/* Simple Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#182848]">
-            Alifbo olami
+            Alifbo
           </h1>
           <p className="text-sm font-bold text-slate-500">
-            Harfni bosing va unga mos so‘zni ko‘ring!
+            Harfni bosing — unga mos so‘z chiqadi!
           </p>
         </div>
 
-        <div className="flex bg-white p-1 rounded-2xl border-2 border-[#DCE8FA] gap-1">
+        <div className="flex bg-white p-1 rounded-2xl border-2 border-[#DCE8FA] gap-1 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setMode('learn')}
-            className={`min-h-[44px] px-4 rounded-xl font-extrabold text-sm flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`flex-1 sm:flex-initial min-h-[46px] px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === 'learn'
                 ? 'bg-[#2878E8] text-white shadow-sm'
                 : 'text-[#4C5F84] hover:bg-[#F4F8FF]'
@@ -54,9 +54,10 @@ export const AlphabetPage: React.FC<AlphabetPageProps> = ({
             type="button"
             onClick={() => {
               setMode('quiz');
+              setModalIdx(null);
               onRobotSay('Rasmga qara va bosh harfini top!', 'happy');
             }}
-            className={`min-h-[44px] px-4 rounded-xl font-extrabold text-sm flex items-center gap-1.5 cursor-pointer transition-all ${
+            className={`flex-1 sm:flex-initial min-h-[46px] px-4 rounded-xl font-extrabold text-sm flex items-center justify-center gap-1.5 cursor-pointer transition-all ${
               mode === 'quiz'
                 ? 'bg-[#7C5CE7] text-white shadow-sm'
                 : 'text-[#4C5F84] hover:bg-[#F4F8FF]'
@@ -72,138 +73,160 @@ export const AlphabetPage: React.FC<AlphabetPageProps> = ({
         <AlphabetQuiz onRobotSay={onRobotSay} onRecordAnswer={onRecordAnswer} />
       ) : (
         <>
-          {/* Updated Letters Quick Strip (from chart) */}
-          <div className="bg-white rounded-2xl border-2 border-[#FFD2CC] px-4 py-3 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm font-extrabold">
+          {/* Compact Updated Letters Strip */}
+          <div className="bg-white rounded-2xl border-2 border-[#FFD2CC] px-3 py-2.5 flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm font-extrabold">
             <span className="text-[#D93829] flex items-center gap-1">
               <Sparkles className="w-4 h-4" />
-              Yangilangan harflar:
+              Yangi harflar:
             </span>
-            <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829]">
+            <div className="grid grid-cols-2 sm:flex items-center gap-1.5 sm:gap-2.5 w-full sm:w-auto">
+              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829] text-center">
                 G‘ g‘ → Ğ ğ
               </span>
-              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829]">
+              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829] text-center">
                 O‘ o‘ → Ö ö
               </span>
-              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829]">
+              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829] text-center">
                 Sh sh → Ş ş
               </span>
-              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829]">
+              <span className="px-2.5 py-1 rounded-xl bg-[#FFF1EF] text-[#D93829] text-center">
                 Ch ch → Ç ç
               </span>
             </div>
           </div>
 
-          {/* Big Active Letter Spotlight Card */}
-          <motion.div
-            key={current.order}
-            initial={{ opacity: 0.7, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className={`card-3d rounded-[2rem] p-5 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-5 ${
-              current.isUpdated
-                ? 'bg-gradient-to-br from-[#FFF7F6] to-white border-[#FFB7AE]'
-                : 'bg-gradient-to-br from-[#EEF5FF] to-white'
-            }`}
-          >
-            {/* Left: Huge Letter Display */}
-            <div className="flex items-center gap-4">
-              <div
-                className={`w-28 h-28 sm:w-32 sm:h-32 rounded-3xl flex flex-col items-center justify-center shadow-lg border-4 border-white ${
-                  current.isUpdated
-                    ? 'bg-gradient-to-br from-[#FF6B6B] to-[#E03E3E] text-white'
-                    : 'bg-gradient-to-br from-[#3D8DF5] to-[#2878E8] text-white'
-                }`}
-              >
-                <span className="font-display text-5xl sm:text-6xl font-bold leading-none">
-                  {current.upper === current.lower
-                    ? current.upper
-                    : `${current.upper}${current.lower}`}
-                </span>
-                <span className="text-xs font-extrabold mt-1 opacity-90">
-                  [{current.pronunciation}]
-                </span>
-              </div>
-
-              <div className="text-left space-y-1">
-                {current.isUpdated && (
-                  <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#FFE4E0] text-[#D93829] text-xs font-extrabold">
-                    Avvalgi: {current.oldForm}
-                  </span>
-                )}
-                <div className="flex items-center gap-2">
-                  <span className="text-4xl sm:text-5xl">{current.emoji}</span>
-                  <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#182848]">
-                    {current.word}
-                  </h2>
-                </div>
-                <p className="text-sm sm:text-base font-bold text-slate-600">{current.hint}</p>
-              </div>
-            </div>
-
-            {/* Right: Prev/Next */}
-            <div className="flex items-center gap-2 w-full sm:w-auto justify-center">
-              <button
-                type="button"
-                onClick={() => handleSelectLetter(Math.max(0, selectedIdx - 1))}
-                disabled={selectedIdx === 0}
-                aria-label="Oldingi harf"
-                className="btn-3d-white min-h-[50px] px-4 rounded-2xl flex items-center justify-center gap-1.5 font-extrabold text-sm text-[#182848] disabled:opacity-40 cursor-pointer"
-              >
-                <ArrowLeft className="w-5 h-5" />
-                <span>Oldingi</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  handleSelectLetter(Math.min(ALPHABET_LETTERS.length - 1, selectedIdx + 1))
-                }
-                disabled={selectedIdx === ALPHABET_LETTERS.length - 1}
-                aria-label="Keyingi harf"
-                className="btn-3d-primary min-h-[50px] px-4 rounded-2xl flex items-center justify-center gap-1.5 font-extrabold text-sm text-white disabled:opacity-40 cursor-pointer"
-              >
-                <span>Keyingi</span>
-                <ArrowRight className="w-5 h-5" />
-              </button>
-            </div>
-          </motion.div>
-
-          {/* Clean 29-Letter Interactive Grid */}
-          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5 sm:gap-3">
+          {/* Clean Mobile-First Letter Grid */}
+          <div className="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 gap-2.5 sm:gap-3">
             {ALPHABET_LETTERS.map((item, idx) => {
-              const active = idx === selectedIdx;
+              const active = idx === modalIdx;
               return (
-                <button
+                <motion.button
                   key={item.order}
                   type="button"
-                  onClick={() => handleSelectLetter(idx)}
-                  className={`min-h-[96px] rounded-2xl p-2.5 flex flex-col items-center justify-between border-2 transition-all cursor-pointer ${
+                  whileTap={{ scale: 0.94 }}
+                  onClick={() => handleOpenLetter(idx)}
+                  className={`aspect-square min-h-[76px] rounded-2xl p-2 flex flex-col items-center justify-center border-2 transition-all cursor-pointer shadow-sm ${
                     active
-                      ? 'bg-[#2878E8] text-white border-[#1B56B2] shadow-lg scale-[1.03]'
+                      ? 'bg-[#2878E8] text-white border-[#1B56B2] shadow-md'
                       : item.isUpdated
-                      ? 'bg-[#FFF5F4] text-[#D93829] border-[#FFC7C0] hover:border-[#E03E3E]'
+                      ? 'bg-[#FFF5F4] text-[#D93829] border-[#FFB9B0] hover:border-[#E03E3E]'
                       : 'bg-white text-[#182848] border-[#DCE8FA] hover:border-[#2878E8]'
                   }`}
                 >
-                  <div className="w-full flex items-center justify-between text-[11px] font-extrabold opacity-70">
-                    <span>{item.order}</span>
-                    <span>{item.pronunciation}</span>
-                  </div>
-
-                  <div className="font-display text-2xl sm:text-3xl font-bold leading-none">
-                    {item.upper === item.lower ? item.upper : `${item.upper} ${item.lower}`}
-                  </div>
-
-                  <div className="flex items-center justify-center gap-1 text-[11px] sm:text-xs font-extrabold max-w-full leading-tight">
-                    <span className="shrink-0">{item.emoji}</span>
-                    <span className="break-words">{item.word}</span>
-                  </div>
-                </button>
+                  <span className="font-display text-2xl sm:text-3xl font-bold leading-none">
+                    {item.upper === item.lower ? item.upper : `${item.upper}${item.lower}`}
+                  </span>
+                  <span
+                    className={`text-[11px] sm:text-xs font-extrabold mt-1.5 ${
+                      active ? 'text-white/90' : 'opacity-65'
+                    }`}
+                  >
+                    {item.pronunciation}
+                  </span>
+                </motion.button>
               );
             })}
           </div>
         </>
       )}
+
+      {/* Letter Word Popup Modal */}
+      <AnimatePresence>
+        {selectedLetter && modalIdx !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setModalIdx(null)}
+            className="fixed inset-0 z-50 bg-[#102040]/55 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              key={selectedLetter.order}
+              initial={{ scale: 0.9, y: 18 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.92, y: 12 }}
+              onClick={(e) => e.stopPropagation()}
+              className={`bg-white rounded-[2rem] max-w-sm w-full p-6 shadow-2xl border-4 relative text-center space-y-4 ${
+                selectedLetter.isUpdated ? 'border-[#FF7D70]' : 'border-[#5AA4FF]'
+              }`}
+            >
+              {/* Top Row: Number & Close */}
+              <div className="flex items-center justify-between">
+                <span className="px-3 py-1 rounded-full bg-[#F4F8FF] text-xs font-extrabold text-[#2878E8]">
+                  {selectedLetter.order} / {ALPHABET_LETTERS.length}
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() => setModalIdx(null)}
+                  aria-label="Yopish"
+                  className="w-11 h-11 rounded-2xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 cursor-pointer"
+                >
+                  <X className="w-6 h-6" />
+                </button>
+              </div>
+
+              {/* Big Letter Badge */}
+              <div
+                className={`w-28 h-28 mx-auto rounded-3xl flex flex-col items-center justify-center shadow-lg text-white ${
+                  selectedLetter.isUpdated
+                    ? 'bg-gradient-to-br from-[#FF6B6B] to-[#E03E3E]'
+                    : 'bg-gradient-to-br from-[#3D8DF5] to-[#2878E8]'
+                }`}
+              >
+                <span className="font-display text-5xl font-bold leading-none">
+                  {selectedLetter.upper === selectedLetter.lower
+                    ? selectedLetter.upper
+                    : `${selectedLetter.upper} ${selectedLetter.lower}`}
+                </span>
+                <span className="text-xs font-extrabold mt-1 opacity-90">
+                  [{selectedLetter.pronunciation}]
+                </span>
+              </div>
+
+              {selectedLetter.isUpdated && (
+                <div className="inline-block px-3 py-1 rounded-full bg-[#FFE4E0] text-[#D93829] text-xs font-extrabold">
+                  Yangilangan harf (avvalgi: {selectedLetter.oldForm})
+                </div>
+              )}
+
+              {/* Picture + Word */}
+              <div className="rounded-3xl bg-[#F4F8FF] border-2 border-[#DCE8FA] p-4 space-y-1.5">
+                <div className="text-6xl leading-none">{selectedLetter.emoji}</div>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#182848] pt-1">
+                  {selectedLetter.word}
+                </h2>
+                <p className="text-sm sm:text-base font-bold text-slate-600">
+                  {selectedLetter.hint}
+                </p>
+              </div>
+
+              {/* Prev / Next Navigation Inside Modal */}
+              <div className="grid grid-cols-2 gap-3 pt-1">
+                <button
+                  type="button"
+                  disabled={modalIdx === 0}
+                  onClick={() => handleOpenLetter(modalIdx - 1)}
+                  className="btn-3d-white min-h-[52px] rounded-2xl font-extrabold text-base text-[#182848] flex items-center justify-center gap-1.5 disabled:opacity-40 cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                  <span>Oldingi</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={modalIdx === ALPHABET_LETTERS.length - 1}
+                  onClick={() => handleOpenLetter(modalIdx + 1)}
+                  className="btn-3d-primary min-h-[52px] rounded-2xl font-extrabold text-base text-white flex items-center justify-center gap-1.5 disabled:opacity-40 cursor-pointer"
+                >
+                  <span>Keyingi</span>
+                  <ArrowRight className="w-5 h-5" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };
