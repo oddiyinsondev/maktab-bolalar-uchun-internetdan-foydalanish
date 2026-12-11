@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-primary: #2878E8;
+    --color-secondary: #7C5CE7;
+    --color-accent: #FFC857;
+    --color-success: #42B883;
+    --color-bg: #F4F8FF;
+  }
+
+  html, body {
+    overflow-x: hidden;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #F4F8FF;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/* Soft 3D toy-card shadows & tactile button press feel */
+.card-3d {
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid rgba(40, 120, 232, 0.12);
+  box-shadow:
+    0 12px 28px -8px rgba(40, 120, 232, 0.14),
+    0 4px 0 0 rgba(40, 120, 232, 0.08);
+}
+
+.btn-3d-primary {
+  background: linear-gradient(180deg, #3D8DF5 0%, #2878E8 100%);
+  box-shadow: 0 5px 0 0 #1B56B2, 0 10px 20px -4px rgba(40, 120, 232, 0.38);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-3d-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 #1B56B2, 0 4px 10px -2px rgba(40, 120, 232, 0.3);
+}
+
+.btn-3d-secondary {
+  background: linear-gradient(180deg, #9174F7 0%, #7C5CE7 100%);
+  box-shadow: 0 5px 0 0 #5637BD, 0 10px 20px -4px rgba(124, 92, 231, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-3d-secondary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 #5637BD, 0 4px 10px -2px rgba(124, 92, 231, 0.25);
+}
+
+.btn-3d-accent {
+  background: linear-gradient(180deg, #FFD678 0%, #FFC857 100%);
+  box-shadow: 0 5px 0 0 #D69B24, 0 10px 20px -4px rgba(255, 200, 87, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-3d-accent:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 #D69B24, 0 4px 10px -2px rgba(255, 200, 87, 0.3);
+}
+
+.btn-3d-success {
+  background: linear-gradient(180deg, #52CC94 0%, #42B883 100%);
+  box-shadow: 0 5px 0 0 #2B8A60, 0 10px 20px -4px rgba(66, 184, 131, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-3d-success:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 0 #2B8A60, 0 4px 10px -2px rgba(66, 184, 131, 0.25);
+}
+
+.btn-3d-white {
+  background: #FFFFFF;
+  border: 2px solid #DCE8FA;
+  box-shadow: 0 4px 0 0 #D2E1F6, 0 8px 16px -4px rgba(40, 120, 232, 0.12);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-3d-white:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 #D2E1F6;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-7px); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 3.6s ease-in-out infinite;
+}
