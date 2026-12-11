@@ -8,17 +8,13 @@ import { RobotAvatar } from '../components/AssistantTeacher';
 interface HomePageProps {
   progress: StudentProgress;
   onNavigate: (page: PageId) => void;
-  onSpeakWelcome: () => void;
   onResetProgress: () => void;
-  isSpeaking: boolean;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
   progress,
   onNavigate,
-  onSpeakWelcome,
   onResetProgress,
-  isSpeaking,
 }) => {
   const completedCount = progress.completedModules.length;
 
@@ -65,14 +61,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         animate={{ opacity: 1, y: 0 }}
         className="rounded-[2rem] bg-gradient-to-br from-[#2878E8] to-[#7C5CE7] text-white p-5 sm:p-7 shadow-lg flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left"
       >
-        <button
-          type="button"
-          onClick={onSpeakWelcome}
-          className="bg-white/15 rounded-3xl p-2 border border-white/25 shrink-0 cursor-pointer hover:scale-105 transition-transform"
-          title="Robotni tinglash"
-        >
-          <RobotAvatar mood="happy" size="md" isSpeaking={isSpeaking} />
-        </button>
+        <div className="bg-white/15 rounded-3xl p-2 border border-white/25 shrink-0">
+          <RobotAvatar mood="happy" size="md" />
+        </div>
 
         <div className="space-y-2 flex-1">
           <h1 className="font-display text-3xl sm:text-4xl font-bold leading-tight">

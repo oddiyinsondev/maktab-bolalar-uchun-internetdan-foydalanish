@@ -4,8 +4,6 @@ import {
   Gamepad2,
   Home,
   CheckCircle2,
-  Volume2,
-  VolumeX,
   Star,
   Sparkles,
 } from 'lucide-react';
@@ -15,8 +13,6 @@ interface NavbarProps {
   currentPage: PageId;
   onNavigate: (page: PageId) => void;
   totalPoints: number;
-  voiceEnabled: boolean;
-  onToggleVoice: () => void;
 }
 
 const NAV_ITEMS: {
@@ -35,8 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   currentPage,
   onNavigate,
   totalPoints,
-  voiceEnabled,
-  onToggleVoice,
 }) => {
   return (
     <>
@@ -79,25 +73,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             })}
           </nav>
 
-          {/* Points + Voice */}
-          <div className="flex items-center gap-2">
-            <div className="min-h-[40px] px-3 rounded-2xl bg-[#FFC857]/25 border border-[#FFC857] flex items-center gap-1.5 font-extrabold text-sm text-[#754D00]">
-              <Star className="w-4 h-4 fill-[#FFC857] text-[#E59C00]" />
-              <span>{totalPoints}</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onToggleVoice}
-              aria-label={voiceEnabled ? 'Ovozni o‘chirish' : 'Ovozni yoqish'}
-              className={`min-h-[44px] min-w-[44px] rounded-2xl flex items-center justify-center transition-all cursor-pointer ${
-                voiceEnabled
-                  ? 'bg-[#42B883]/15 text-[#23885B]'
-                  : 'bg-slate-100 text-slate-500'
-              }`}
-            >
-              {voiceEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
-            </button>
+          {/* Points */}
+          <div className="min-h-[40px] px-3.5 rounded-2xl bg-[#FFC857]/25 border border-[#FFC857] flex items-center gap-1.5 font-extrabold text-sm text-[#754D00]">
+            <Star className="w-4 h-4 fill-[#FFC857] text-[#E59C00]" />
+            <span>{totalPoints}</span>
           </div>
         </div>
       </header>

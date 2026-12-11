@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, Volume2, Sparkles, Gamepad2, BookOpen } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Sparkles, Gamepad2, BookOpen } from 'lucide-react';
 import { ALPHABET_LETTERS } from '../data/alphabet';
 import { AlphabetLetter, RobotMood } from '../types';
 
@@ -140,27 +140,17 @@ export const AlphabetPage: React.FC<AlphabetPageProps> = ({
               </div>
             </div>
 
-            {/* Right: Listen & Prev/Next */}
+            {/* Right: Prev/Next */}
             <div className="flex items-center gap-2 w-full sm:w-auto justify-center">
               <button
                 type="button"
                 onClick={() => handleSelectLetter(Math.max(0, selectedIdx - 1))}
                 disabled={selectedIdx === 0}
                 aria-label="Oldingi harf"
-                className="btn-3d-white min-h-[50px] min-w-[50px] rounded-2xl flex items-center justify-center disabled:opacity-40 cursor-pointer"
+                className="btn-3d-white min-h-[50px] px-4 rounded-2xl flex items-center justify-center gap-1.5 font-extrabold text-sm text-[#182848] disabled:opacity-40 cursor-pointer"
               >
                 <ArrowLeft className="w-5 h-5" />
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  onRobotSay(`${current.pronunciation}. ${current.word}!`, 'talking')
-                }
-                className="btn-3d-accent min-h-[50px] px-5 rounded-2xl font-display font-bold text-base text-[#533500] flex items-center gap-2 cursor-pointer"
-              >
-                <Volume2 className="w-5 h-5" />
-                <span>Tinglash</span>
+                <span>Oldingi</span>
               </button>
 
               <button
@@ -170,8 +160,9 @@ export const AlphabetPage: React.FC<AlphabetPageProps> = ({
                 }
                 disabled={selectedIdx === ALPHABET_LETTERS.length - 1}
                 aria-label="Keyingi harf"
-                className="btn-3d-white min-h-[50px] min-w-[50px] rounded-2xl flex items-center justify-center disabled:opacity-40 cursor-pointer"
+                className="btn-3d-primary min-h-[50px] px-4 rounded-2xl flex items-center justify-center gap-1.5 font-extrabold text-sm text-white disabled:opacity-40 cursor-pointer"
               >
+                <span>Keyingi</span>
                 <ArrowRight className="w-5 h-5" />
               </button>
             </div>

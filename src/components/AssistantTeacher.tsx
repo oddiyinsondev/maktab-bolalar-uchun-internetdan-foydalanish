@@ -1,18 +1,16 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { RobotMood } from '../types';
 
 interface RobotAvatarProps {
   mood?: RobotMood;
   size?: 'sm' | 'md' | 'lg';
-  isSpeaking?: boolean;
 }
 
 export const RobotAvatar: React.FC<RobotAvatarProps> = ({
   mood = 'happy',
   size = 'md',
-  isSpeaking = false,
 }) => {
   const sizeClass =
     size === 'lg'
@@ -166,7 +164,7 @@ export const RobotAvatar: React.FC<RobotAvatarProps> = ({
         <ellipse cx="150" cy="98" rx="6" ry="3.5" fill="#FF8DA1" opacity="0.75" />
 
         {/* Mouth (animates when talking) */}
-        {isSpeaking || mood === 'talking' ? (
+        {mood === 'talking' ? (
           <motion.ellipse
             cx="110"
             cy="104"
@@ -258,20 +256,12 @@ export const RobotAvatar: React.FC<RobotAvatarProps> = ({
 interface AssistantTeacherProps {
   message: string;
   mood?: RobotMood;
-  voiceEnabled: boolean;
-  onToggleVoice: () => void;
-  onSpeakAgain?: () => void;
-  isSpeaking?: boolean;
   compact?: boolean;
 }
 
 export const AssistantTeacher: React.FC<AssistantTeacherProps> = ({
   message,
   mood = 'happy',
-  voiceEnabled,
-  onToggleVoice,
-  onSpeakAgain,
-  isSpeaking = false,
   compact = false,
 }) => {
   return (
@@ -282,30 +272,14 @@ export const AssistantTeacher: React.FC<AssistantTeacherProps> = ({
         compact ? 'p-3 sm:p-4' : 'p-4 sm:p-5'
       } flex flex-col sm:flex-row items-center gap-3 sm:gap-4 relative overflow-hidden`}
     >
-      <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-start">
-        <div className="flex items-center gap-3">
-          <RobotAvatar mood={mood} size={compact ? 'sm' : 'md'} isSpeaking={isSpeaking} />
-          <div className="sm:hidden">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2878E8]/10 text-[#2878E8] font-bold text-xs">
-              <span className="w-2 h-2 rounded-full bg-[#42B883] animate-pulse" />
-              Assistant Teacher
-            </span>
-          </div>
+      <div className="flex items-center gap-3 w-full sm:w-auto justify-center sm:justify-start">
+        <RobotAvatar mood={mood} size={compact ? 'sm' : 'md'} />
+        <div className="sm:hidden">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#2878E8]/10 text-[#2878E8] font-bold text-xs">
+            <span className="w-2 h-2 rounded-full bg-[#42B883] animate-pulse" />
+            Assistant Teacher
+          </span>
         </div>
-
-        {/* Mobile voice button */}
-        <button
-          type="button"
-          onClick={onToggleVoice}
-          aria-label={voiceEnabled ? 'Ovozni o‘chirish' : 'Ovozni yoqish'}
-          className={`sm:hidden min-h-[48px] min-w-[48px] px-3 rounded-2xl flex items-center justify-center gap-1.5 font-bold text-sm transition-colors ${
-            voiceEnabled
-              ? 'bg-[#2878E8] text-white shadow-md'
-              : 'bg-slate-100 text-slate-600'
-          }`}
-        >
-          {voiceEnabled ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}
-        </button>
       </div>
 
       {/* Speech Bubble */}
@@ -315,39 +289,6 @@ export const AssistantTeacher: React.FC<AssistantTeacherProps> = ({
             <span className="w-2 h-2 rounded-full bg-[#42B883] animate-pulse" />
             Assistant Teacher
           </span>
-
-          <div className="flex items-center gap-2">
-            {onSpeakAgain && voiceEnabled && (
-              <button
-                type="button"
-                onClick={onSpeakAgain}
-                className="text-xs font-bold text-[#2878E8] hover:underline px-2 py-1"
-              >
-                Qayta tinglash
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={onToggleVoice}
-              className={`min-h-[40px] px-3 rounded-xl flex items-center gap-1.5 font-bold text-xs transition-all cursor-pointer ${
-                voiceEnabled
-                  ? 'bg-[#2878E8] text-white shadow-sm hover:bg-[#1E67CF]'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
-            >
-              {voiceEnabled ? (
-                <>
-                  <Volume2 className="w-4 h-4" />
-                  Ovoz: Yoqilgan
-                </>
-              ) : (
-                <>
-                  <VolumeX className="w-4 h-4" />
-                  Ovoz: O‘chirilgan
-                </>
-              )}
-            </button>
-          </div>
         </div>
 
         <motion.div

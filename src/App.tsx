@@ -3,7 +3,6 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { PageId, RobotMood, StudentProgress } from './types';
 import { ROBOT_PHRASES } from './data/curriculum';
 import { loadProgress, resetProgressStorage, saveProgress } from './utils/storage';
-import { speakText, stopSpeaking } from './utils/speech';
 import { Navbar } from './components/Navbar';
 import { RobotAvatar } from './components/AssistantTeacher';
 import { HomePage } from './pages/HomePage';
@@ -15,50 +14,20 @@ import { TestPage } from './pages/TestPage';
 export function App() {
   const [currentPage, setCurrentPage] = useState<PageId>('home');
   const [progress, setProgress] = useState<StudentProgress>(() => loadProgress());
-  const [voiceEnabled, setVoiceEnabled] = useState<boolean>(true);
   const [robotMessage, setRobotMessage] = useState<string>(ROBOT_PHRASES.welcome);
   const [robotMood, setRobotMood] = useState<RobotMood>('happy');
-  const [isSpeaking, setIsSpeaking] = useState<boolean>(false);
 
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
 
-  useEffect(() => {
-    return () => stopSpeaking();
-  }, []);
-
   const handleRobotSay = useCallback(
     (text: string, mood: RobotMood = 'talking') => {
       setRobotMessage(text);
       setRobotMood(mood);
-      speakText(
-        text,
-        voiceEnabled,
-        () => setIsSpeaking(true),
-        () => setIsSpeaking(false)
-      );
     },
-    [voiceEnabled]
+    []
   );
-
-  const handleToggleVoice = useCallback(() => {
-    setVoiceEnabled((prev) => {
-      const next = !prev;
-      if (!next) {
-        stopSpeaking();
-        setIsSpeaking(false);
-      } else {
-        speakText(
-          robotMessage,
-          true,
-          () => setIsSpeaking(true),
-          () => setIsSpeaking(false)
-        );
-      }
-      return next;
-    });
-  }, [robotMessage]);
 
   const handleNavigate = (page: PageId) => {
     setCurrentPage(page);
@@ -127,15 +96,13 @@ export function App() {
         currentPage={currentPage}
         onNavigate={handleNavigate}
         totalPoints={progress.totalPoints}
-        voiceEnabled={voiceEnabled}
-        onToggleVoice={handleToggleVoice}
       />
 
       <main className="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 pt-4 pb-24 md:pb-8 space-y-4">
         {/* Compact Friendly Assistant Teacher Strip on inner pages */}
         {currentPage !== 'home' && (
           <div className="bg-white rounded-2xl border-2 border-[#DCE8FA] px-3 py-2 flex items-center gap-3 shadow-sm">
-            <RobotAvatar mood={robotMood} size="sm" isSpeaking={isSpeaking} />
+            <RobotAvatar mood={robotMood} size="sm" />
             <p className="text-sm sm:text-base font-bold text-[#182848] leading-snug flex-1">
               {robotMessage}
             </p>
@@ -154,9 +121,7 @@ export function App() {
               <HomePage
                 progress={progress}
                 onNavigate={handleNavigate}
-                onSpeakWelcome={() => handleRobotSay(ROBOT_PHRASES.welcome, 'happy')}
                 onResetProgress={handleResetProgress}
-                isSpeaking={isSpeaking}
               />
             )}
 
