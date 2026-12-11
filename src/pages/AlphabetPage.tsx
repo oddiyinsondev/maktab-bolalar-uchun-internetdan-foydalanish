@@ -203,9 +203,9 @@ export const AlphabetPage: React.FC<AlphabetPageProps> = ({
                     {item.upper === item.lower ? item.upper : `${item.upper} ${item.lower}`}
                   </div>
 
-                  <div className="flex items-center gap-1 text-xs font-extrabold truncate max-w-full">
-                    <span>{item.emoji}</span>
-                    <span className="truncate">{item.word}</span>
+                  <div className="flex items-center justify-center gap-1 text-[11px] sm:text-xs font-extrabold max-w-full leading-tight">
+                    <span className="shrink-0">{item.emoji}</span>
+                    <span className="break-words">{item.word}</span>
                   </div>
                 </button>
               );

@@ -327,10 +327,10 @@ export const TestPage: React.FC<TestPageProps> = ({
       {/* Simple Progress Bar */}
       <div className="card-3d rounded-3xl p-4 space-y-2">
         <div className="flex items-center justify-between text-sm font-extrabold gap-2">
-          <span className="text-[#2878E8]">
+          <span className="text-[#2878E8] shrink-0">
             Savol {currentIdx + 1} / {questions.length}
           </span>
-          <span className="text-slate-600 truncate">👤 {studentName}</span>
+          <span className="text-slate-600 min-w-0 truncate">👤 {studentName}</span>
           <span className="px-3 py-1 rounded-full bg-[#FFC857]/30 text-[#734C00] shrink-0">
             Ball: {score}
           </span>

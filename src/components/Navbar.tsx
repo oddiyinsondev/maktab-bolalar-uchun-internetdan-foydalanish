@@ -105,7 +105,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Mobil menyu"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-[#2878E8]/15 px-1 py-1.5 shadow-[0_-6px_20px_rgba(40,120,232,0.08)]"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t-2 border-[#2878E8]/15 px-1 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(40,120,232,0.08)]"
       >
         <div className="grid grid-cols-5 gap-1 max-w-lg mx-auto">
           {NAV_ITEMS.map((item) => {

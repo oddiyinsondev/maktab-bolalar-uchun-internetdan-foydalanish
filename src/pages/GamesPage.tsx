@@ -431,7 +431,7 @@ const MatchPairsGame: React.FC<SubGameProps> = ({
                   type="button"
                   disabled={isMatched}
                   onClick={() => setSelectedProfId(isSelected ? null : pair.id)}
-                  className={`w-full min-h-[58px] px-3 sm:px-4 rounded-2xl border-2 font-extrabold text-sm sm:text-base flex items-center justify-between gap-2 transition-all cursor-pointer disabled:cursor-default ${
+                  className={`w-full min-h-[64px] px-3 sm:px-4 py-2 rounded-2xl border-2 font-extrabold text-xs sm:text-base text-left flex items-center justify-between gap-2 transition-all cursor-pointer disabled:cursor-default ${
                     isMatched
                       ? 'bg-[#42B883]/16 border-[#42B883] text-[#115939]'
                       : isSelected
@@ -439,7 +439,7 @@ const MatchPairsGame: React.FC<SubGameProps> = ({
                       : 'bg-white border-[#DCE8FA] text-[#182848] hover:border-[#2878E8]'
                   }`}
                 >
-                  <span className="truncate">{pair.profession}</span>
+                  <span className="leading-snug break-words">{pair.profession}</span>
                   {isMatched && <CheckCircle2 className="w-5 h-5 text-[#42B883] shrink-0" />}
                 </button>
               </div>
@@ -473,7 +473,7 @@ const MatchPairsGame: React.FC<SubGameProps> = ({
                     attemptMatch(selectedProfId, target.id);
                   }
                 }}
-                className={`w-full min-h-[58px] px-3 sm:px-4 rounded-2xl border-2 font-extrabold text-sm sm:text-base flex items-center justify-between gap-2 transition-all cursor-pointer disabled:cursor-default ${
+                className={`w-full min-h-[64px] px-3 sm:px-4 py-2 rounded-2xl border-2 font-extrabold text-xs sm:text-base text-left flex items-center justify-between gap-2 transition-all cursor-pointer disabled:cursor-default ${
                   isMatched
                     ? 'bg-[#42B883]/16 border-[#42B883] text-[#115939]'
                     : isWrongFlash
@@ -483,7 +483,7 @@ const MatchPairsGame: React.FC<SubGameProps> = ({
                     : 'bg-[#F4F8FF] border-[#DCE8FA] text-[#182848]'
                 }`}
               >
-                <span className="truncate">{target.internetUse}</span>
+                <span className="leading-snug break-words">{target.internetUse}</span>
                 {isMatched && <CheckCircle2 className="w-5 h-5 text-[#42B883] shrink-0" />}
               </button>
             );
